@@ -1,0 +1,94 @@
+.root { -fx-font-family: "Segoe UI", sans-serif; -fx-font-size: 13px; -fx-base: #e9edf1; -fx-background: #f3f5f7; -fx-accent: #245b84; }
+.panel { -fx-background-color: white; -fx-padding: 12; -fx-border-color: #d5dce3; -fx-border-radius: 4; -fx-background-radius: 4; }
+.button.primary { -fx-background-color: #245b84; -fx-text-fill: white; }
+.status { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #17324a; }
+.progress-bar { -fx-accent: #00eaff; }
+.badge { -fx-padding: 3 10 3 10; -fx-background-radius: 3; }
+.badge.pass { -fx-background-color: #0f8911; -fx-text-fill: white; }
+.badge.fail { -fx-background-color: #8e2547; -fx-text-fill: white; }
+.badge.unknown { -fx-background-color: #e3e8ed; }
+.k-pending { -fx-text-fill: #8e9aa6; }
+.k-progress { -fx-text-fill: #a87410; }
+.k-verified { -fx-text-fill: #0f8911; }
+.k-failed { -fx-text-fill: #c4574b; }
+.k-invalid { -fx-text-fill: #8e2547; }
+
+/* Application Header */
+.app-header {
+    -fx-background-color: #ffffff;
+    -fx-padding: 14px 18px;
+    -fx-background-radius: 8px;
+}
+
+
+/* Main responsive form */
+.form-grid {
+    -fx-padding: 10px;
+    -fx-hgap: 10px;
+    -fx-vgap: 10px;
+}
+
+/* Application title */
+.title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+/* Author */
+.author {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+/* Version */
+.version {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #64748b;
+
+}
+
+/* Field labels */
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+/* Text fields */
+.text-field {
+    -fx-font-size: 12px;
+    -fx-padding: 6px 10px;
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+}
+
+.text-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-border-width: 1.5px;
+}
+
+/* Browse buttons */
+.browse-button {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6px 10px;
+    -fx-background-color: #dddddf;
+    -fx-text-fill: #1e293b;
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #cbd5e1;
+    -fx-drop-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    -fx-cursor: hand;
+}
+
+.browse-button:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.browse-button:pressed {
+    -fx-background-color: #94a3b8;
+}

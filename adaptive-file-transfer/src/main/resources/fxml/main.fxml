@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<VBox xmlns="http://javafx.com/javafx"
+  xmlns:fx="http://javafx.com/fxml" fx:controller="com.thesis.transfer.ui.MainController" spacing="10">
+  <padding>
+    <Insets top="14" right="16" bottom="14" left="16"/>
+  </padding>
+
+
+  <GridPane hgap="8" vgap="10" styleClass="form-grid">
+
+    <columnConstraints>
+      <ColumnConstraints minWidth="100" prefWidth="130"/>
+      <ColumnConstraints hgrow="ALWAYS" fillWidth="true"/>
+      <ColumnConstraints minWidth="75" prefWidth="90"/>
+    </columnConstraints>
+
+    <!-- Header -->
+    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="app-header" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="3">
+
+      <ImageView fitWidth="48" fitHeight="48" preserveRatio="true">
+        <image>
+          <Image url="@../assets/img/logo_icon.png"/>
+        </image>
+      </ImageView>
+
+      <VBox spacing="4" alignment="CENTER_LEFT">
+        <Label text="Reliable File Transfer" styleClass="title"/>
+        <Label text="Developed by" styleClass="version"/>
+        <Label text="Md. Rakibul Islam, Samiul Alom Sami, Md. Nasif Hasan Toha" styleClass="author"/>
+      </VBox>
+      <Region HBox.hgrow="ALWAYS"/>
+
+      <HBox alignment="CENTER_RIGHT" spacing="8">
+        <ImageView fitWidth="200" fitHeight="60" preserveRatio="true">
+          <image>
+            <Image url="@../assets/img/wallpaper.jpg"/>
+          </image>
+        </ImageView>
+      </HBox>
+
+
+    </HBox>
+    <!-- Source -->
+    <Label text="Source file" styleClass="field-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+    <TextField fx:id="sourceField" promptText="Select source file..." maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+    <Button text="Browse" onAction="#chooseSource" maxWidth="Infinity" styleClass="browse-button" GridPane.rowIndex="2" GridPane.columnIndex="2">
+      <graphic>
+        <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+          <image>
+            <Image url="@../assets/icon/3d-folder.png"/>
+          </image>
+        </ImageView>
+      </graphic>
+    </Button>
+
+    <!-- Destination -->
+    <Label text="Destination folder" styleClass="field-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+    <TextField fx:id="destinationField" promptText="Select destination folder..." maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+    <Button text="Browse" onAction="#chooseDestination" maxWidth="Infinity" styleClass="browse-button" GridPane.rowIndex="3" GridPane.columnIndex="2">
+
+      <graphic>
+        <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+          <image>
+            <Image url="@../assets/icon/folder.png"/>
+          </image>
+        </ImageView>
+      </graphic>
+    </Button>
+
+  </GridPane>
+
+
+  <FlowPane hgap="8" vgap="8" rowValignment="CENTER">
+    <Label text="Chunk size"/>
+    <ComboBox fx:id="chunkBox"/>
+    <Label text="Threads"/>
+    <ComboBox fx:id="threadBox"/>
+    <Label text="Device type"/>
+    <ComboBox fx:id="storageBox"/>
+    <Label text="Retries"/>
+    <Spinner fx:id="retrySpinner" prefWidth="75"/>
+    <CheckBox fx:id="overwriteBox" text="Overwrite existing file"/>
+  </FlowPane>
+
+  <HBox spacing="8">
+    <Button fx:id="startButton" text="Start transfer" onAction="#start" styleClass="primary"/>
+    <Button fx:id="pauseButton" text="Pause" onAction="#pause"/>
+    <Button fx:id="resumeButton" text="Resume" onAction="#resume"/>
+    <Button fx:id="cancelButton" text="Cancel" onAction="#cancel"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Button text="Export results (CSV)" onAction="#exportCsv"/>
+  </HBox>
+
+  <VBox spacing="8" styleClass="panel" fillWidth="true">
+    <HBox spacing="10" alignment="CENTER_LEFT">
+      <Label fx:id="statusLabel" styleClass="status" text="Ready"/>
+      <Label fx:id="configLabel"/>
+      <Region HBox.hgrow="ALWAYS"/>
+      <Label fx:id="integrityLabel" styleClass="badge"/>
+    </HBox>
+    <ProgressBar fx:id="progressBar" minWidth="100" prefWidth="500" minHeight="20" prefHeight="20" maxWidth="Infinity" progress="0" visible="false"/>
+
+    <VBox fx:id="mapBox"/>
+    <HBox spacing="14">
+      <Label text="■ Pending" styleClass="k-pending"/>
+      <Label text="■ In progress" styleClass="k-progress"/>
+      <Label text="■ Verified" styleClass="k-verified"/>
+      <Label text="■ Failed" styleClass="k-failed"/>
+      <Label text="■ Invalid" styleClass="k-invalid"/>
+    </HBox>
+    <Label fx:id="detailLabel"/>
+    <Label fx:id="recoveryLabel" wrapText="true"/>
+  </VBox>
+
+  <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+    <Tab text="Chunks">
+      <TableView fx:id="chunkTable"/>
+    </Tab>
+    <Tab text="Thread activity">
+      <ListView fx:id="threadList"/>
+    </Tab>
+    <Tab text="Event log">
+      <ListView fx:id="logList"/>
+    </Tab>
+    <Tab text="Performance">
+      <GridPane hgap="30" vgap="10">
+        <padding>
+          <Insets top="16" right="16" bottom="16" left="16"/>
+        </padding>
+        <Label text="Transfer time" GridPane.rowIndex="0"/>
+        <Label fx:id="transferTime" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Recovery time" GridPane.rowIndex="1"/>
+        <Label fx:id="recoveryTime" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Recovery overhead" GridPane.rowIndex="2"/>
+        <Label fx:id="overhead" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Throughput" GridPane.rowIndex="3"/>
+        <Label fx:id="throughput" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Retransmitted data" GridPane.rowIndex="4"/>
+        <Label fx:id="retransmitted" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Data integrity" GridPane.rowIndex="5"/>
+        <Label fx:id="integrity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+      </GridPane>
+    </Tab>
+    <Tab text="History and recovery">
+      <VBox spacing="8">
+        <padding>
+          <Insets top="8"/>
+        </padding>
+        <Button fx:id="recoverButton" text="Recover selected transfer" onAction="#recoverSelected"/>
+        <TableView fx:id="historyTable" VBox.vgrow="ALWAYS"/>
+      </VBox>
+    </Tab>
+  </TabPane>
+</VBox>
